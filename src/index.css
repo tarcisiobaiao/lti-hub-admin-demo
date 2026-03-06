@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ─── IESDE Corporate Education — Light Mode (default) ─── */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 14%;
+    --primary: 217 91% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 95%;
+    --secondary-foreground: 215 25% 14%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 20% 96%;
+    --accent-foreground: 215 25% 14%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 217 91% 40%;
+    --radius: 0.5rem;
+
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 217 91% 40%;
+    --info-foreground: 0 0% 100%;
+
+    --chart-grid: 214 20% 90%;
+    --chart-axis: 215 16% 47%;
+    --chart-tooltip-bg: 0 0% 100%;
+    --chart-tooltip-border: 214 20% 90%;
+
+    --theater-bg: 0 0% 0%;
+    --theater-surface: 0 0% 9%;
+    --theater-border: 0 0% 15%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 16% 47%;
+    --sidebar-primary: 217 91% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 215 25% 14%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 217 91% 40%;
+  }
+
+  .dark {
+    /* ─── IESDE Corporate Education — Dark Mode (Deep Navy) ─── */
+    --background: 222 47% 6%;
+    --foreground: 214 32% 91%;
+    --card: 222 41% 10%;
+    --card-foreground: 214 32% 91%;
+    --popover: 222 41% 10%;
+    --popover-foreground: 214 32% 91%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 35% 15%;
+    --secondary-foreground: 214 32% 91%;
+    --muted: 222 35% 15%;
+    --muted-foreground: 215 16% 55%;
+    --accent: 222 35% 15%;
+    --accent-foreground: 214 32% 91%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 214 32% 91%;
+    --border: 222 25% 17%;
+    --input: 222 25% 19%;
+    --ring: 217 91% 55%;
+
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 217 91% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --chart-grid: 222 25% 17%;
+    --chart-axis: 215 16% 55%;
+    --chart-tooltip-bg: 222 41% 10%;
+    --chart-tooltip-border: 222 25% 17%;
+
+    --theater-bg: 222 47% 4%;
+    --theater-surface: 222 41% 7%;
+    --theater-border: 222 25% 13%;
+
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 215 16% 55%;
+    --sidebar-primary: 217 91% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 35% 13%;
+    --sidebar-accent-foreground: 214 32% 91%;
+    --sidebar-border: 222 25% 13%;
+    --sidebar-ring: 217 91% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Focus ring for keyboard navigation (A11y) */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  /* Reserved for project-wide utility extensions */
+}
+
+/* ─── A11y: High Contrast Mode ─── */
+body.a11y-high-contrast {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 100%;
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 85%;
+  --border: 0 0% 40%;
+  --input: 0 0% 30%;
+  --primary: 60 100% 50%;
+  --primary-foreground: 0 0% 0%;
+  --theater-bg: 0 0% 0%;
+  --theater-surface: 0 0% 5%;
+  --theater-border: 0 0% 40%;
+}
+
+/* ─── A11y: Font scaling ─── */
+body.a11y-font-base {
+  font-size: 16px;
+}
+body.a11y-font-lg {
+  font-size: 18px;
+}
+body.a11y-font-xl {
+  font-size: 20px;
+}
